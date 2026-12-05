@@ -236,6 +236,12 @@ def _build_controls(app, sidebar: ttk.Frame) -> None:
     ttk.Button(
         sidebar, text="重新初始化质心", command=app._reset_model
     ).pack(fill="x", pady=3)
+    ttk.Checkbutton(
+        sidebar,
+        text="显示置信椭圆",
+        variable=app.show_ellipse,
+        command=app._toggle_ellipse,
+    ).pack(anchor="w", pady=(6, 0))
     app.place_button = ttk.Button(
         sidebar, text="在图上手动放置质心", command=app._begin_placement
     )
