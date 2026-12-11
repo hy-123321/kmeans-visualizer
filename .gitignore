@@ -17,3 +17,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# 分发用的补丁文件不入库
+*.patch

@@ -42,6 +42,7 @@ class Scene:
     placing: bool = False
     placed: Sequence[Point] = field(default_factory=tuple)
     movement: tuple[list[Point], list[Point]] | None = None
+    show_ellipse: bool = True
 
 
 def confidence_ellipse(members: list[Point]) -> list[Point]:
@@ -122,7 +123,11 @@ class PlotView:
         ]
         for cluster, color in enumerate(PALETTE[: scene.k]):
             members_array = points[labels == cluster]
-            ellipse = confidence_ellipse([tuple(point) for point in members_array])
+            ellipse = (
+                confidence_ellipse([tuple(point) for point in members_array])
+                if scene.show_ellipse
+                else []
+            )
             if ellipse:
                 axes.plot(
                     [point[0] for point in ellipse],
