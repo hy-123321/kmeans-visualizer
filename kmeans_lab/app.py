@@ -56,6 +56,7 @@ class KMeansApp:
         self.spread_var = tk.DoubleVar(value=0.65)
         self.status_var = tk.StringVar(value="就绪：点击「单步迭代」观察算法更新。")
         self.detail_var = tk.StringVar()
+        self.show_ellipse = tk.BooleanVar(value=True)
         self.speed_var = tk.DoubleVar(value=1.0)
         self.metric_vars = {
             "iteration": tk.StringVar(value="0"),
@@ -122,6 +123,7 @@ class KMeansApp:
                 placing=self.placing_centroids,
                 placed=tuple(self.placed_centroids),
                 movement=movement,
+                show_ellipse=self.show_ellipse.get(),
             )
         )
         if refresh_metrics:
@@ -258,6 +260,12 @@ class KMeansApp:
 
     def _toggle_run(self) -> None:
         self.animator.toggle_run()
+
+    def _toggle_ellipse(self) -> None:
+        """切换是否绘制各簇的 95% 置信椭圆。"""
+        self._draw()
+        state = "显示" if self.show_ellipse.get() else "隐藏"
+        self.status_var.set(f"已{state}置信椭圆。")
 
     # ---- 分析工具 --------------------------------------------------------
     def _analyze_k_values(self) -> None:

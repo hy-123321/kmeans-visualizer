@@ -244,6 +244,12 @@ def _build_controls(app, sidebar: ttk.Frame) -> None:
     ttk.Scale(
         speed_row, from_=0.5, to=2.0, variable=app.speed_var, orient="horizontal"
     ).pack(side="left", fill="x", expand=True, padx=(8, 0))
+    ttk.Checkbutton(
+        sidebar,
+        text="显示置信椭圆",
+        variable=app.show_ellipse,
+        command=app._toggle_ellipse,
+    ).pack(anchor="w", pady=(6, 0))
     app.place_button = ttk.Button(
         sidebar, text="在图上手动放置质心", command=app._begin_placement
     )
