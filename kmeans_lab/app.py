@@ -56,6 +56,7 @@ class KMeansApp:
         self.spread_var = tk.DoubleVar(value=0.65)
         self.status_var = tk.StringVar(value="就绪：点击「单步迭代」观察算法更新。")
         self.detail_var = tk.StringVar()
+        self.speed_var = tk.DoubleVar(value=1.0)
         self.metric_vars = {
             "iteration": tk.StringVar(value="0"),
             "inertia": tk.StringVar(value="—"),

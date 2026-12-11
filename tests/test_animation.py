@@ -52,6 +52,19 @@ class FakeVar:
         return self.value
 
 
+class FakeNumberVar:
+    """模拟 tk.DoubleVar。"""
+
+    def __init__(self, value: float = 1.0) -> None:
+        self.value = value
+
+    def set(self, value: float) -> None:
+        self.value = value
+
+    def get(self) -> float:
+        return self.value
+
+
 class FakeApp:
     """满足 AnimationController 所需的最小接口。"""
 
@@ -60,6 +73,7 @@ class FakeApp:
         self.model = KMeans2D(points, k, seed=seed)
         self.placing_centroids = False
         self.status_var = FakeVar()
+        self.speed_var = FakeNumberVar(1.0)
         self.draws: list[dict] = []
 
     def _draw(self, display_centroids=None, movement=None, refresh_metrics=True) -> None:
@@ -143,6 +157,25 @@ class AnimationTests(unittest.TestCase):
         self.assertFalse(controller.running)
         self.assertIn("收敛", app.status_var.get())
         self.assertEqual(app.root.queue, [])
+
+    def test_speed_multiplier_shortens_frame_delay(self) -> None:
+        app = FakeApp(make_points())
+        controller = AnimationController(app, frames=8, frame_ms=24)
+        controller.step_once()
+        normal_delay = app.root.queue[0][0]
+        self.assertEqual(normal_delay, 24)
+
+        app.root.queue.clear()
+        app.speed_var.set(2.0)
+        controller.animating = False
+        controller.step_once()
+        self.assertEqual(app.root.queue[0][0], 12)  # 2 倍速 → 延时减半
+
+        app.root.queue.clear()
+        app.speed_var.set(0.0)  # 非法值按 1 倍处理，不能出现除零
+        controller.animating = False
+        controller.step_once()
+        self.assertEqual(app.root.queue[0][0], 24)
 
 
 if __name__ == "__main__":
