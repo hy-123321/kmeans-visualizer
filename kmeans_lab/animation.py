@@ -5,6 +5,7 @@
 控制器约定的 app 接口：
     app.model               当前 KMeans2D 实例
     app.placing_centroids   手动放置质心时暂停动画
+    app.speed_var           动画速度倍率（0.5 / 1 / 2）
     app._draw(display_centroids=None, movement=None, refresh_metrics=True)
     app.status_var          状态栏文案
 
@@ -74,6 +75,14 @@ class AnimationController:
         self.animating = False
 
     # ---- 内部补间 --------------------------------------------------------
+    def _speed(self) -> float:
+        """当前速度倍率；取不到或非法时按 1 倍处理，避免除零。"""
+        try:
+            speed = float(self.app.speed_var.get())
+        except (AttributeError, TypeError, ValueError):
+            return 1.0
+        return speed if speed > 0.1 else 1.0
+
     def _animate(self, start: list[Point], target: list[Point], frame: int) -> None:
         progress = min((frame + 1) / self.frames, 1.0)
         eased = progress * progress * (3.0 - 2.0 * progress)
@@ -87,7 +96,8 @@ class AnimationController:
         self.app._draw(current, movement=(start, target), refresh_metrics=False)
         if frame + 1 < self.frames:
             self.after_id = self.app.root.after(
-                self.frame_ms, lambda: self._animate(start, target, frame + 1)
+                max(1, int(self.frame_ms / self._speed())),
+                lambda: self._animate(start, target, frame + 1),
             )
             return
 
@@ -105,4 +115,6 @@ class AnimationController:
             self.app.status_var.set(status)
             self.running = False
         elif self.running:
-            self.after_id = self.app.root.after(self.run_delay_ms, self.step_once)
+            self.after_id = self.app.root.after(
+                max(1, int(self.run_delay_ms / self._speed())), self.step_once
+            )

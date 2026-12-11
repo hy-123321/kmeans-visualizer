@@ -236,6 +236,14 @@ def _build_controls(app, sidebar: ttk.Frame) -> None:
     ttk.Button(
         sidebar, text="重新初始化质心", command=app._reset_model
     ).pack(fill="x", pady=3)
+    speed_row = ttk.Frame(sidebar, style="Card.TFrame")
+    speed_row.pack(fill="x", pady=(6, 0))
+    ttk.Label(
+        speed_row, text="动画速度", background=CARD_COLOR, font=(UI_FONT, 9)
+    ).pack(side="left")
+    ttk.Scale(
+        speed_row, from_=0.5, to=2.0, variable=app.speed_var, orient="horizontal"
+    ).pack(side="left", fill="x", expand=True, padx=(8, 0))
     ttk.Checkbutton(
         sidebar,
         text="显示置信椭圆",
