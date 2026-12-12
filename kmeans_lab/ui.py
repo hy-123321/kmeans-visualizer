@@ -299,8 +299,16 @@ def _build_controls(app, sidebar: ttk.Frame) -> None:
         wraplength=250,
     ).pack(anchor="w", pady=(0, 8))
     ttk.Button(sidebar, text="保存图像", command=app._save_image).pack(
-        fill="x", pady=(0, 2)
-    )
+        fill="x", pady=(0, 2) )
+    ttk.Separator(sidebar).pack(fill="x", pady=(10, 6))
+ttk.Label(
+    sidebar,
+    text="小组：拼好组\n成员：袁恒宇、庞照阳、张迎奥、叶世航",
+    background=CARD_COLOR,
+    foreground="#64748b",
+    font=(UI_FONT, 8),
+    justify="left",
+).pack(anchor="w", pady=(0, 4))
 
 
 # --------------------------------------------------------------------------
