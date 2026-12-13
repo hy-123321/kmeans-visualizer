@@ -120,7 +120,7 @@ docs/
 
 程序主界面：
 
-<img width="2476" height="1634" alt="K-means可视化程序截图" src="https://github.com/user-attachments/assets/9b438744-9166-4be5-9040-6c03a40313b6" />
+![](images/00_main_interface.png)
 
 画布上的聚类结果（数据：四簇高斯分布，种子 42，跑至收敛）：
 
